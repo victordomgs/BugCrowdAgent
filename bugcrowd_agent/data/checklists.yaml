@@ -1,0 +1,83 @@
+# Checklists de metodología por tipo de target.
+# Mapeados aproximadamente a OWASP WSTG y Bugcrowd VRT.
+# Cada item es testing MANUAL (no automatizado intrusivo).
+
+web_application:
+  recon:
+    - "Mapear el dominio: subdominios públicos (crt.sh, dnsdumpster)"
+    - "Identificar tecnología (Wappalyzer, headers HTTP)"
+    - "Revisar robots.txt, sitemap.xml, .well-known/"
+    - "Buscar JS bundles y endpoints expuestos"
+    - "Buscar credenciales/secretos en repos públicos (GitHub dorks)"
+    - "Revisar Wayback Machine para endpoints antiguos"
+
+  authentication:
+    - "Política de contraseñas y bloqueo de cuenta"
+    - "Flow de password reset (token entropy, no leak via URL)"
+    - "MFA bypass o downgrade"
+    - "Session fixation, session id en URL"
+    - "Logout efectivo del lado servidor"
+    - "Race conditions en login/reset"
+
+  authorization:
+    - "IDOR en endpoints REST (cambiar IDs)"
+    - "Vertical privilege escalation (user -> admin)"
+    - "Horizontal privilege escalation (user A -> user B)"
+    - "Forzar verbos HTTP (PUT/DELETE/PATCH no esperados)"
+    - "Mass assignment en endpoints JSON"
+    - "JWT: alg none, kid injection, weak secret"
+
+  input_validation:
+    - "SQLi en parámetros de búsqueda y filtros"
+    - "XSS reflejado y stored en formularios"
+    - "Template Injection (SSTI) en mensajes/emails"
+    - "XXE en uploads XML/SVG/DOCX"
+    - "Path traversal en uploads/downloads"
+    - "Open redirect en parámetros de retorno"
+    - "Command injection en funciones de export/render"
+
+  ssrf:
+    - "Image fetch / URL preview / webhook URLs"
+    - "Probar metadata cloud (169.254.169.254, fd00:ec2::254)"
+    - "Probar protocolos: file://, gopher://, dict://"
+    - "DNS rebinding"
+
+  business_logic:
+    - "Race conditions en operaciones financieras o de estado"
+    - "Reuso de cupones / tokens de un solo uso"
+    - "Validación cliente-side eludible"
+    - "Workflow skip (saltar pasos de checkout/aprobación)"
+
+  config:
+    - "Endpoints expuestos: /actuator, /debug, /admin, /console"
+    - "Archivos: .git/, .env, backup.zip, .DS_Store"
+    - "Cabeceras de seguridad (HSTS, CSP, X-Frame-Options)"
+    - "CORS misconfig (Access-Control-Allow-Origin: *)"
+    - "TLS misconfig (versiones obsoletas, certs caducados)"
+
+api:
+  recon:
+    - "Obtener documentación: OpenAPI/Swagger, GraphQL introspection"
+    - "Enumerar versiones (v1, v2, beta)"
+    - "Identificar autenticación (Bearer, API key, OAuth)"
+  testing:
+    - "BOLA/IDOR a nivel de objeto"
+    - "Broken Function Level Authorization"
+    - "Excessive Data Exposure en respuestas"
+    - "Mass Assignment (campos no documentados)"
+    - "Rate limiting / lack thereof (informativo)"
+    - "GraphQL: introspection, batching attacks, alias attacks"
+    - "SSRF via parámetros URL"
+
+mobile:
+  - "Revisar AndroidManifest.xml / Info.plist por permisos"
+  - "Hardcoded secrets en el binario"
+  - "Tráfico HTTPS con cert pinning"
+  - "Almacenamiento local (SharedPreferences, NSUserDefaults)"
+  - "Deep links no validados"
+
+dns_infra:
+  - "Subdomain takeover (CNAME huérfanos a S3/Heroku/Azure)"
+  - "Zone transfer (AXFR) en NS públicos"
+  - "Email spoofing: SPF/DMARC débil (informativo)"
+  - "Certificate Transparency logs para subdominios nuevos"

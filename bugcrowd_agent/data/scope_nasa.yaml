@@ -1,0 +1,94 @@
+# NASA Vulnerability Disclosure Program - Scope
+# Fuente: https://bugcrowd.com/engagements/nasa-vdp
+# Última revisión: 2026-05-11
+# IMPORTANTE: Antes de testear, verifica siempre la página oficial del programa
+# en Bugcrowd, ya que el scope puede cambiar.
+
+program:
+  name: "National Aeronautics and Space Administration (NASA)"
+  type: "VDP"  # Vulnerability Disclosure Program (no monetary reward)
+  platform: "Bugcrowd"
+  url: "https://bugcrowd.com/engagements/nasa-vdp"
+  reward: "Recognition only (Hall of Fame)"
+  language: "English (reports must be in English)"
+
+# IN-SCOPE: assets autorizados para testing
+in_scope:
+  - target: "*.nasa.gov"
+    type: "website"
+    notes: "Cualquier subdominio bajo nasa.gov es generalmente in-scope salvo exclusiones."
+  - target: "*.nasa.gov mobile applications"
+    type: "mobile"
+    notes: "Apps publicadas oficialmente por NASA."
+  - target: "NASA-owned APIs publicly accessible"
+    type: "api"
+    notes: "APIs con dominio nasa.gov."
+
+# OUT-OF-SCOPE: NO testear
+out_of_scope:
+  - "Cualquier dominio que NO termine en nasa.gov (terceros, contratistas, etc.)"
+  - "Sistemas de control de misiones, naves espaciales, satélites operativos"
+  - "Sistemas clasificados o restringidos por ITAR/EAR"
+  - "Servicios SaaS de terceros usados por NASA (Salesforce, Workday, etc.)"
+  - "Aplicaciones físicas en instalaciones de NASA"
+  - "Empleados, contratistas o personal (sin social engineering)"
+
+# Vulnerabilidades EXCLUIDAS (no se aceptan reportes)
+excluded_findings:
+  - "Denegación de servicio (DoS/DDoS)"
+  - "Spam o ingeniería social (phishing, vishing)"
+  - "Ataques físicos a infraestructura"
+  - "Ataques a usuarios o personal de NASA"
+  - "Brute force / credential stuffing"
+  - "Vulnerabilidades en software de terceros sin demostrar impacto en NASA"
+  - "Missing security headers sin impacto demostrable"
+  - "SPF/DMARC/DKIM issues sin demostrar abuso"
+  - "Self-XSS"
+  - "CSRF en formularios públicos sin acción sensible"
+  - "Clickjacking sin impacto"
+  - "Username/email enumeration"
+  - "Software version disclosure"
+  - "Vulnerabilidades que requieren MitM o acceso físico"
+  - "Issues solo en navegadores obsoletos"
+
+# Reglas de engagement
+rules:
+  authorized_testing:
+    - "Solo usar tu propia cuenta (no acceder a datos de otros usuarios)."
+    - "Detenerse inmediatamente al confirmar la vulnerabilidad - NO escalar."
+    - "Si se accede a datos sensibles, detenerse y reportar."
+    - "No modificar, borrar ni exfiltrar datos."
+    - "Mantener confidencialidad hasta autorización para divulgar."
+
+  prohibited:
+    - "Automated scanners agresivos (Nessus, OpenVAS full-scan, etc.)"
+    - "Fuzzing pesado que pueda degradar el servicio"
+    - "Ingeniería social a empleados de NASA"
+    - "Acceso físico no autorizado"
+    - "Modificación o destrucción de datos"
+    - "Acceso a cuentas de otros usuarios"
+    - "Public disclosure sin autorización (safe harbor)"
+
+  rate_limiting:
+    - "Mantener requests por segundo razonables (<5 rps típicamente)"
+    - "Si una herramienta automatizada es necesaria, configurar delays"
+    - "Pausar inmediatamente si recibes 429/503 sostenidos"
+
+# Áreas de interés sugeridas (manual testing focus)
+focus_areas:
+  - "IDOR / Broken Access Control en aplicaciones públicas autenticadas"
+  - "SSRF en formularios de upload, image fetch, webhooks"
+  - "Stored/Reflected XSS en aplicaciones web"
+  - "SQL Injection en parámetros de búsqueda/filtros"
+  - "Authentication bypass / SSO misconfigurations"
+  - "Exposed admin panels, debug interfaces, /actuator endpoints"
+  - "API authorization issues (verbos HTTP, IDs predecibles)"
+  - "Misconfiguración de S3/cloud storage públicos"
+  - "Information disclosure: .git, .env, backup files"
+  - "Subdomain takeover (NS/CNAME apuntando a recursos no reclamados)"
+
+# Safe Harbor
+safe_harbor: |
+  NASA ofrece safe harbor para investigación de buena fe realizada según
+  estas reglas. Esto NO autoriza violación de leyes federales (CFAA, etc.).
+  Consulta la página del programa para texto legal vigente.

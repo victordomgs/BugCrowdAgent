@@ -1,0 +1,68 @@
+# Bugcrowd Vulnerability Rating Taxonomy (VRT) - resumen operativo
+# Fuente: https://bugcrowd.com/vulnerability-rating-taxonomy
+# Niveles típicos: P1 (Critical), P2 (Severe), P3 (Moderate), P4 (Low), P5 (Informational)
+# Esta tabla es un resumen para guiar reportes; la categoría final la decide el triager.
+
+categories:
+  - id: server_security_misconfig.using_default_credentials
+    name: "Server Security Misconfiguration - Default Credentials"
+    priority: P1
+  - id: server_side_injection.sql_injection
+    name: "Server-Side Injection - SQL Injection"
+    priority: P1
+  - id: server_side_injection.command_injection
+    name: "Server-Side Injection - Command Injection"
+    priority: P1
+  - id: server_side_injection.ssrf.internal_high_impact
+    name: "SSRF - Internal High Impact"
+    priority: P1
+  - id: broken_authentication_and_session_management.authentication_bypass
+    name: "Broken Auth - Authentication Bypass"
+    priority: P1
+  - id: sensitive_data_exposure.exposed_keys_high_impact
+    name: "Sensitive Data Exposure - Exposed Keys (High Impact)"
+    priority: P1
+  - id: broken_access_control.idor.records_modification
+    name: "Broken Access Control - IDOR (Records Modification)"
+    priority: P2
+  - id: cross_site_scripting.stored
+    name: "XSS - Stored"
+    priority: P2
+  - id: server_side_injection.ssrf.internal_low_impact
+    name: "SSRF - Internal Low Impact"
+    priority: P2
+  - id: broken_access_control.privilege_escalation
+    name: "Broken Access Control - Privilege Escalation"
+    priority: P2
+  - id: external_behavior.dns.subdomain_takeover
+    name: "Subdomain Takeover (High Impact)"
+    priority: P2
+  - id: cross_site_scripting.reflected
+    name: "XSS - Reflected"
+    priority: P3
+  - id: broken_access_control.idor.records_read
+    name: "Broken Access Control - IDOR (Records Read)"
+    priority: P3
+  - id: server_security_misconfig.directory_listing
+    name: "Server Misconfig - Directory Listing"
+    priority: P4
+  - id: server_security_misconfig.no_rate_limiting
+    name: "Server Misconfig - No Rate Limiting"
+    priority: P4
+  - id: cross_site_request_forgery.sensitive_action
+    name: "CSRF - Sensitive Action"
+    priority: P3
+  - id: sensitive_data_exposure.disclosure_of_secrets.in_logs
+    name: "Sensitive Data Exposure - Secrets in Logs"
+    priority: P3
+  - id: information_disclosure.internal_ip_disclosure
+    name: "Information Disclosure - Internal IP"
+    priority: P5
+
+# CVSS hints (orientativo, NO sustituye cálculo manual)
+cvss_hints:
+  P1: { range: "9.0-10.0", example: "AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H" }
+  P2: { range: "7.0-8.9", example: "AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N" }
+  P3: { range: "4.0-6.9", example: "AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N" }
+  P4: { range: "0.1-3.9", example: "AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N" }
+  P5: { range: "0.0",     example: "Informational only" }

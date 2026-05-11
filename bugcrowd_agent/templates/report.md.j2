@@ -1,0 +1,57 @@
+# {{ finding.title }}
+
+| Campo            | Valor                                |
+|------------------|--------------------------------------|
+| **Programa**     | {{ program_name }}                   |
+| **Asset**        | `{{ finding.asset_host or "n/a" }}`  |
+| **VRT**          | {{ finding.vrt_id or "(set me)" }}   |
+| **Priority**     | {{ finding.priority or "(set me)" }} |
+| **CVSS Score**   | {{ finding.cvss_score or "(set me)" }} |
+| **CVSS Vector**  | `{{ finding.cvss_vector or "(set me)" }}` |
+| **Estado**       | {{ finding.status }}                 |
+| **Creado**       | {{ finding.created_at }}             |
+| **Finding ID**   | #{{ finding.id }}                    |
+
+---
+
+## 1. Summary
+
+{{ finding.summary or "_Resumen ejecutivo de 2-3 frases: qué es la vulnerabilidad y dónde._" }}
+
+## 2. Impact
+
+{{ finding.impact or "_Qué puede hacer un atacante: acceso a datos, escalada de privilegios, RCE, etc. Sé concreto._" }}
+
+## 3. Reproduction Steps
+
+{{ finding.repro_steps or "_Pasos numerados, exactos y reproducibles._" }}
+
+{% if evidence %}
+## 4. Evidence
+
+{% for e in evidence %}
+**{{ loop.index }}. {{ e.kind|capitalize }}** ({{ e.created_at }})
+
+{% if e.kind in ['request', 'response', 'note'] %}
+```
+{{ e.path_or_text }}
+```
+{% else %}
+`{{ e.path_or_text }}`
+{% endif %}
+
+{% endfor %}
+{% endif %}
+
+## 5. Suggested Remediation
+
+{{ finding.remediation or "_Mitigación concreta: validar input, parametrizar query, aplicar least-privilege, etc._" }}
+
+## 6. References
+
+{{ finding.references_text or "_OWASP, CWE, CVEs relacionadas. Ej: [CWE-89](https://cwe.mitre.org/data/definitions/89.html)._" }}
+
+---
+
+_Generado por BugCrowdAgent v{{ version }} el {{ generated_at }}._
+_Antes de enviar: verifica scope vigente, anonimiza datos sensibles, revisa que no hayas explotado más allá de la PoC mínima._

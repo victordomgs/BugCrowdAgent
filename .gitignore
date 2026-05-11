@@ -1,0 +1,63 @@
+# --- Datos sensibles del agente: NUNCA subir ---
+bugcrowd_agent/data/tracker.db
+bugcrowd_agent/data/*.db-journal
+bugcrowd_agent/data/*.db-wal
+bugcrowd_agent/data/*.db-shm
+bugcrowd_agent/reports/*.md
+bugcrowd_agent/reports/*.pdf
+bugcrowd_agent/reports/screenshots/
+
+# --- Override scope local (si haces un fork del programa) ---
+bugcrowd_agent/data/scope_local.yaml
+bugcrowd_agent/data/*.private.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtualenv ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secretos ---
+.env
+.env.local
+*.pem
+*.key
+secrets.yaml
+credentials.json
